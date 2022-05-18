@@ -1,21 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-pragma solidity 0.8.13;
-
-import {IllegalState} from "./Errors.sol";
+pragma solidity ^0.8.11;
 
 /// @title  Mutex
 /// @author Alchemix Finance
 ///
 /// @notice Provides a mutual exclusion lock for implementing contracts.
 abstract contract Mutex {
-    enum State {
-        RESERVED,
-        UNLOCKED,
-        LOCKED
-    }
+    /// @notice An error which is thrown when a lock is attempted to be claimed before it has been freed.
+    error LockAlreadyClaimed();
 
-    /// @notice The lock state.
-    State private _lockState = State.UNLOCKED;
+    /// @notice The lock state. Non-zero values indicate the lock has been claimed.
+    uint256 private _lockState;
 
     /// @dev A modifier which acquires the mutex.
     modifier lock() {
@@ -29,23 +24,23 @@ abstract contract Mutex {
     /// @dev Gets if the mutex is locked.
     ///
     /// @return if the mutex is locked.
-    function _isLocked() internal view returns (bool) {
-        return _lockState == State.LOCKED;
+    function _isLocked() internal returns (bool) {
+        return _lockState == 1;
     }
 
     /// @dev Claims the lock. If the lock is already claimed, then this will revert.
     function _claimLock() internal {
         // Check that the lock has not been claimed yet.
-        if (_lockState != State.UNLOCKED) {
-            revert IllegalState("Lock already claimed");
+        if (_lockState != 0) {
+            revert LockAlreadyClaimed();
         }
 
         // Claim the lock.
-        _lockState = State.LOCKED;
+        _lockState = 1;
     }
 
     /// @dev Frees the lock.
     function _freeLock() internal {
-        _lockState = State.UNLOCKED;
+        _lockState = 0;
     }
 }
