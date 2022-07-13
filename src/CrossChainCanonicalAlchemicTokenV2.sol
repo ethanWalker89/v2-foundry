@@ -5,16 +5,22 @@ import {CrossChainCanonicalBase} from "./CrossChainCanonicalBase.sol";
 import {AlchemicTokenV2Base} from "./AlchemicTokenV2Base.sol";
 
 contract CrossChainCanonicalAlchemicTokenV2 is CrossChainCanonicalBase, AlchemicTokenV2Base {
+
+  /// @custom:oz-upgrades-unsafe-allow constructor
+  constructor() initializer {}
+
   function initialize(
       string memory name, 
       string memory symbol, 
-      address[] memory _bridgeTokens
+      address[] memory _bridgeTokens,
+      uint256[] memory _mintCeilings
   ) public initializer {
     __CrossChainCanonicalBase_init(
       name,
       symbol,
       msg.sender,
-      _bridgeTokens
+      _bridgeTokens,
+      _mintCeilings
     );
     __AlchemicTokenV2Base_init();
   }
