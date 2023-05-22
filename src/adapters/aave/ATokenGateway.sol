@@ -4,14 +4,14 @@ pragma solidity ^0.8.13;
 import {Ownable} from "../../../lib/openzeppelin-contracts/contracts/access/Ownable.sol";
 import "../..//base/ErrorMessages.sol";
 import "../../interfaces/IAlchemistV2.sol";
-import "../../interfaces/IATokenGateway.sol";
+import "../../interfaces/ITokenGateway.sol";
 import "../../interfaces/IWhitelist.sol";
 import "../../interfaces/external/aave/IStaticAToken.sol";
 import "../../libraries/TokenUtils.sol";
 
 /// @title  ATokenGateway
 /// @author Alchemix Finance
-contract ATokenGateway is IATokenGateway, Ownable {
+contract ATokenGateway is ITokenGateway, Ownable {
     /// @notice The version.
     string public constant version = "1.0.1";
 
@@ -26,7 +26,7 @@ contract ATokenGateway is IATokenGateway, Ownable {
         alchemist = _alchemist;
     }
 
-    /// @inheritdoc IATokenGateway
+    /// @inheritdoc ITokenGateway
     function deposit(
         address yieldToken,
         uint256 amount,
@@ -43,7 +43,7 @@ contract ATokenGateway is IATokenGateway, Ownable {
         return IAlchemistV2(alchemist).deposit(yieldToken, staticATokensReceived, recipient);
     }
 
-    /// @inheritdoc IATokenGateway
+    /// @inheritdoc ITokenGateway
     function withdraw(
         address yieldToken,
         uint256 shares,
