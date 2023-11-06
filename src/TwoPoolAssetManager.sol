@@ -12,7 +12,6 @@ import {IERC20TokenReceiver} from "./interfaces/IERC20TokenReceiver.sol";
 import {IConvexFraxBooster} from "./interfaces/external/convex/IConvexFraxBooster.sol";
 import {IConvexFraxVault} from "./interfaces/external/convex/IConvexFraxVault.sol";
 import {IConvexRewards} from "./interfaces/external/convex/IConvexRewards.sol";
-import {IConvexRewards} from "./interfaces/external/convex/IConvexRewards.sol";
 import {IConvexStakingWrapper} from "./interfaces/external/convex/IConvexStakingWrapper.sol";
 import {IConvexToken} from "./interfaces/external/convex/IConvexToken.sol";
 
